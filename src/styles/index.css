@@ -1,0 +1,305 @@
+@import './variables.css';
+
+/* Modern Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* 1rem = 16px standard baseline for accurate rem scaling */
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  position: relative;
+  letter-spacing: -0.011em;
+}
+
+#root, .portfolio-app {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
+}
+
+/* Typography Base - Refined, Professional Scale (Matching Reference Screenshot)
+   Section Headings: 32–38px
+   Card/Project Headings: 20–24px
+   Body text: 15–17px
+   Labels/Badges/Meta: 13–14px
+   Buttons & Navigation: 14–15px
+*/
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Hero H1 */
+h1 {
+  font-size: clamp(2rem, 3.2vw, 2.5rem); /* 32px – 40px */
+  line-height: 1.2;
+}
+
+/* Section Headings (32px – 38px) */
+h2, .section-title {
+  font-size: clamp(2rem, 2.4vw, 2.375rem); /* 32px – 38px */
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+/* Main Card / Group Headings (20px – 24px) */
+h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.45rem); /* 20px – 23px */
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+
+/* Sub-card & Feature Headings (16px – 18px) */
+h4 {
+  font-size: 1.0625rem; /* 17px */
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+h5 {
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Body Paragraphs (15px – 17px) */
+p {
+  color: var(--text-secondary);
+  font-size: 0.96875rem; /* 15.5px */
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* Selection */
+::selection {
+  background: var(--accent-teal-subtle);
+  color: var(--accent-teal-dark);
+}
+
+/* Base Layout Containers */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+  box-sizing: border-box;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--max-width-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+  box-sizing: border-box;
+}
+
+.section {
+  display: block;
+  width: 100%;
+  position: relative;
+  clear: both;
+  box-sizing: border-box;
+  padding-top: clamp(4rem, 6vw, 6rem);
+  padding-bottom: clamp(4rem, 6vw, 6rem);
+  margin: 0;
+  overflow: visible;
+}
+
+.section-alt {
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+/* Section Header Structure */
+.section-header {
+  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* Section Eyebrow (13px – 14px) */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem; /* 13px */
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-teal);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  background: var(--accent-teal);
+  border-radius: 2px;
+}
+
+.section-title {
+  margin-bottom: 0.5rem;
+}
+
+/* Section Descriptions (15px – 16px) */
+.section-description {
+  max-width: 620px;
+  color: var(--text-muted);
+  font-size: 0.96875rem; /* 15.5px */
+  line-height: 1.6;
+}
+
+/* Badges & Chips (13px – 14px) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--border-radius-full);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.badge-teal {
+  background-color: var(--accent-teal-subtle);
+  color: var(--accent-teal-dark);
+}
+
+.badge-lavender {
+  background-color: var(--accent-lavender-subtle);
+  color: #4338CA;
+}
+
+.badge-outline {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+/* Button Component Styles (14px – 15px) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--border-radius-md);
+  font-size: 0.90625rem; /* 14.5px */
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background-color: var(--accent-navy);
+  color: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-navy-light);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+}
+
+.btn-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-teal);
+  color: var(--accent-teal-dark);
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-accent {
+  background-color: var(--accent-teal);
+  color: #FFFFFF;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-teal-dark);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  padding: 0.38rem 0.75rem;
+  font-size: 0.84375rem; /* 13.5px */
+}
+
+/* Accessibility Focus Outline */
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
